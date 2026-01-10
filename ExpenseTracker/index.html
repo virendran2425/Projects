@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Expense Tracker</h1>
+    </header>
+    
+    <form id="expense-form" aria-label="Add new expense">
+      <div class="form-group">
+        <input type="text" id="expense-name" placeholder="Expense name" required aria-label="Expense name">
+        <input type="number" id="expense-amount" placeholder="Amount" step="0.01" min="0" required aria-label="Expense amount">
+        <button type="submit">Add Expense</button>
+      </div>
+    </form>
+
+    <section aria-label="Expenses list">
+      <h2>Expenses</h2>
+      <ul id="expense-list" aria-live="polite">
+        <!-- Expenses will be dynamically added here -->
+      </ul>
+    </section>
+
+    <div id="total" role="status" aria-live="polite">
+      <h3>Total: $<span id="total-amount">0.00</span></h3>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

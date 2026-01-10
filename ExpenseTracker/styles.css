@@ -1,0 +1,194 @@
+/* styles.css - Dark Teal & Gold Theme */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #92b1be, #447180, #0dadf1);
+  color: #d9ea3feb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.container {
+  width: min(420px, 95vw);
+  padding: 2.5rem;
+  background: rgba(15, 32, 39, 0.95);
+  border-radius: 24px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 215, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  backdrop-filter: blur(20px);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(45deg, #ffd700, #ffed4a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(32, 58, 67, 0.8);
+  border: 2px solid rgba(184, 134, 11, 0.3);
+  border-radius: 12px;
+  color: #f0f4f8;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: #ffd700;
+  background: rgba(32, 58, 67, 0.95);
+  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+input::placeholder {
+  color: rgba(240, 244, 248, 0.6);
+}
+
+button {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #b8860b, #ffd700);
+  border: none;
+  border-radius: 12px;
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(184, 134, 11, 0.4);
+}
+
+button:hover {
+  background: linear-gradient(135deg, #ffd700, #ffed4a);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(184, 134, 11, 0.6);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+#expense-list {
+  list-style: none;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-bottom: 1.5rem;
+}
+
+#expense-list li {
+  background: rgba(44, 83, 100, 0.7);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  border-left: 4px solid #ffd700;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+#expense-list li:hover {
+  background: rgba(184, 134, 11, 0.15);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+}
+
+#expense-list li span {
+  flex-grow: 1;
+}
+
+#expense-list button {
+  margin-left: 1rem;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+#expense-list button:hover {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  transform: translateY(-2px);
+}
+
+#total {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffd700;
+  padding: 20px;
+  background: rgba(184, 134, 11, 0.15);
+  border-radius: 16px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  margin-top: 1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Custom scrollbar */
+#expense-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+#expense-list::-webkit-scrollbar-track {
+  background: rgba(32, 58, 67, 0.5);
+  border-radius: 4px;
+}
+
+#expense-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ffd700, #b8860b);
+  border-radius: 4px;
+}
+
+#expense-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(#ffed4a, #ffd700);
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .container {
+    padding: 2rem 1.5rem;
+    margin: 1rem;
+  }
+  
+  #expense-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  #expense-list button {
+    margin-left: 0;
+    align-self: flex-end;
+  }
+}

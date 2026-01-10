@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #1E1E1E;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .input-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            background-color: #333333;
+            border: none;
+            border-radius: 5px;
+            color: #FFF;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #6200EA;
+            border: none;
+            border-radius: 5px;
+            color: #FFF;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background-color: #3700B3;
+        }
+
+        #weather-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(98, 0, 234, 0.1);
+            border-radius: 8px;
+        }
+
+        #error-message {
+            color: #FF5722;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .input-container {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather App</h1>
+        <div class="input-container">
+            <input type="text" id="city-input" placeholder="Enter city name">
+            <button id="get-weather-btn">Search</button>
+        </div>
+        <div id="weather-info" class="hidden"></div>
+        <div id="error-message" class="hidden"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cityInput = document.getElementById('city-input');
+            const getWeatherBtn = document.getElementById('get-weather-btn');
+            const weatherInfo = document.getElementById('weather-info');
+            const errorMessage = document.getElementById('error-message');
+
+            const API_KEY = '5f56d525d1619d0a2cd2eac4ce55588e';
+
+            getWeatherBtn.addEventListener('click', async () => {
+                const city = cityInput.value.trim();
+                
+                if (!city) {
+                    showError('Please enter a city name');
+                    return;
+                }
+
+                // Clear previous results
+                weatherInfo.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                cityInput.value = '';
+
+                // Show loading
+                weatherInfo.innerHTML = '<p>Loading weather for ' + city + '...</p>';
+                weatherInfo.classList.remove('hidden');
+
+                try {
+                    const weatherData = await fetchWeatherInfo(city);
+                    displayWeatherInfo(weatherData);
+                } catch (error) {
+                    console.error("Error:", error);
+                    showError('City not found: ' + city + '. Please check spelling.');
+                }
+            });
+
+            async function fetchWeatherInfo(city) {
+                const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                return data;
+            }
+
+            function displayWeatherInfo(data) {
+                const { name, main, weather, sys } = data;
+                weatherInfo.innerHTML = `
+                    <h3>${name}, ${sys.country}</h3>
+                    <p><strong>${Math.round(main.temp)}°C</strong></p>
+                    <p>${weather[0].description}</p>
+                    <p>Feels like: ${Math.round(main.feels_like)}°C</p>
+                    <p>Humidity: ${main.humidity}%</p>
+                    <p>Min: ${Math.round(main.temp_min)}°C | Max: ${Math.round(main.temp_max)}°C</p>
+                `;
+            }
+
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
