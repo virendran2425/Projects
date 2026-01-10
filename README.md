@@ -1,5 +1,9 @@
 # First
 
+[![License](https://img.shields.io/github/license/virendran2425/First.svg)](./LICENSE)
+[![Top Language](https://img.shields.io/github/languages/top/virendran2425/First.svg)](https://github.com/virendran2425/First)
+[![Last Commit](https://img.shields.io/github/last-commit/virendran2425/First.svg)](https://github.com/virendran2425/First/commits/main)
+
 A small front-end project built with HTML, CSS, and JavaScript.
 
 ---
@@ -17,6 +21,7 @@ A small front-end project built with HTML, CSS, and JavaScript.
 - Contributing
 - License
 - Author
+- Acknowledgments
 
 ## About
 This repository contains a simple front-end project (landing page / demo) implemented using plain HTML, CSS, and JavaScript. It demonstrates responsive layout, DOM interactions, and minimal tooling so you can preview and modify it quickly.
@@ -74,29 +79,16 @@ Or simply open index.html in your browser.
 Adjust the structure above if your repository uses different paths.
 
 ## Contributing
-Contributions are welcome. To contribute:
-1. Fork the repository.
-2. Create a branch: git checkout -b feature/my-feature
-3. Commit your changes: git commit -m "Add my feature"
-4. Push to your branch: git push origin feature/my-feature
-5. Open a pull request describing your changes.
-
-Please follow standard GitHub flow and include clear commit messages.
+Contributions are welcome. See CONTRIBUTING.md for details on submitting changes.
 
 ## License
-No license specified. If you want to apply a license, add a LICENSE file to the repository. Common options:
-- MIT
-- Apache-2.0
-- GPL-3.0
-
-Example (MIT): add an MIT LICENSE file and update this section accordingly.
+This project is licensed under the MIT License — see the [LICENSE](./LICENSE) file for details.
 
 ## Author
 - virendran2425 — https://github.com/virendran2425
+- Email: virendran2425@gmail.com
 
 ## Acknowledgments
 - Inspired by small front-end demos and educational projects.
 
 ---
-
-If you want a different description, a specific license added, or any other customizations, tell me what to change and I will update the README.
